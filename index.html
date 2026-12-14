@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#022c22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AgroControl Shinahota" />
+  <title>AgroControl Shinahota PRO — Gestión Integral de Cultivo</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      --bg: #f1f5f2;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --primary: #064e3b;
+      --primary-dark: #022c22;
+      --primary-mid: #047857;
+      --emerald: #10b981;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --text: #0f172a;
+      --text-sec: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(2, 44, 34, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      line-height: 1.45;
+    }
+
+    /* HEADER EJECUTIVO */
+    .app-header {
+      background: linear-gradient(145deg, #022c22 0%, #064e3b 58%, #065f46 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 28px rgba(2, 44, 34, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    .weather-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .app-title {
+      margin: 10px 0 3px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+    }
+
+    .app-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #d1fae5;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary-mid);
+      background: #fff;
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-emerald { background: var(--primary-mid); color: #fff; }
+    .btn-soft { background: var(--emerald-soft); color: var(--primary); border: 1px solid #a7f3d0; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-red { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+
+    /* RING + HERO STATUS */
+    .hero-cycle {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-day {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .ring-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .kpi-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi-tile.green { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .kpi-tile.amber { background: var(--amber-soft); border-color: #fde68a; }
+    .kpi-tile.red { background: var(--red-soft); border-color: #fecaca; }
+
+    .kpi-num { font-size: 14.5px; font-weight: 900; color: var(--primary); }
+    .kpi-tile.amber .kpi-num { color: #b45309; }
+    .kpi-tile.red .kpi-num { color: var(--red); }
+    .kpi-txt { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+    /* ALERTA CARENCIA / PROXIMA ACCION */
+    .banner-alert {
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    }
+    .banner-alert.carencia-active {
+      border-color: #dc2626;
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    }
+    .banner-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #d97706;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .banner-alert.carencia-active .banner-tag { background: #dc2626; }
+
+    /* TIMELINE */
+    .phase-bar {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 14px 0 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ev-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-mid);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .ev-card.done { opacity: 0.66; background: #f8fafc; }
+    .ev-card.t-prot { border-left-color: #d97706; }
+    .ev-card.t-nut { border-left-color: #059669; }
+    .ev-card.t-suelo { border-left-color: #7c3aed; }
+    .ev-card.t-carencia { border-left-color: #dc2626; background: #fef2f2; }
+    .ev-card.t-cosecha { border-left-color: #1d4ed8; background: #eff6ff; }
+
+    .chk-circle {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 9px;
+      border: 2px solid #94a3b8;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .ev-card.done .chk-circle { background: #059669; border-color: #059669; }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .b-prot { background: #fef3c7; color: #b45309; }
+    .b-nut { background: #d1fae5; color: #065f46; }
+    .b-suelo { background: #ede9fe; color: #5b21b6; }
+    .b-carencia { background: #fee2e2; color: #b91c1c; }
+    .b-cosecha { background: #dbeafe; color: #1e40af; }
+
+    .turno-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .turno-box {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .turno-box.pm {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* INSUMOS & DOSIS EDITABLES */
+    .insumo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .dose-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+    .dose-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      background: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* CLIMA */
+    .semaforo-box {
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1.5px solid #10b981;
+      background: #ecfdf5;
+    }
+    .semaforo-box.warn { border-color: #f59e0b; background: #fffbeb; }
+    .semaforo-box.danger { border-color: #dc2626; background: #fef2f2; }
+
+    .forecast-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .forecast-row:last-child { border-bottom: none; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 120;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 22px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 0 calc(8px + env(safe-area-inset-bottom));
+      z-index: 90;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-ico { font-size: 18px; }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    @media print {
+      .bottom-nav, .no-print { display: none !important; }
+      body { padding-bottom: 0; background: #fff; }
+      .app-header { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Listo</div>
+
+  <header class="app-header">
+    <div class="header-top">
+      <span class="loc-pill">🌿 Shinahota · Cochabamba</span>
+      <span class="weather-mini-pill" id="headerWeatherPill" onclick="goTab('clima', document.querySelectorAll('.nav-item')[3])">
+        ⛅ Cargando clima...
+      </span>
+    </div>
+    <h1 class="app-title">AgroControl Shinahota PRO</h1>
+    <p class="app-sub">Plan de Cosecha de 90 Días · Fitosanidad y Dosis Editables</p>
+  </header>
+
+  <div class="container">
+    <!-- ==================== PANE 1: PANEL ==================== -->
+    <div id="pane-panel" class="pane active">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">📍 Parcela Activa</h2>
+          <div style="display:flex;gap:6px;" class="no-print">
+            <button class="btn btn-soft btn-sm" onclick="crearParcela()">+ Lote</button>
+            <button class="btn btn-soft btn-sm" onclick="editarParcelaActual()">✏️ Editar</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label>Seleccionar Chaco / Lote</label>
+            <select id="selParcela" onchange="cambiarParcela()"></select>
+          </div>
+          <div>
+            <label>Fecha Cosecha Base</label>
+            <input type="date" id="inpBaseDate" onchange="cambiarFechaBase()" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label>Superficie / Tamaño</label>
+            <input type="text" id="inpSuperficie" onchange="guardarMetaParcela()" placeholder="Ej. 2 Catos" />
+          </div>
+          <div>
+            <label>Meta de Paquetes</label>
+            <input type="text" id="inpMetaPaquetes" onchange="guardarMetaParcela()" placeholder="Ej. 17 a 20 paq." />
+          </div>
+        </div>
+
+        <div class="hero-cycle">
+          <div class="ring-wrap">
+            <svg width="112" height="112" viewBox="0 0 112 112">
+              <circle cx="56" cy="56" r="46" fill="none" stroke="#e2e8f0" stroke-width="11"/>
+              <circle id="ringProgress" cx="56" cy="56" r="46" fill="none" stroke="#059669" stroke-width="11"
+                stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"
+                transform="rotate(-90 56 56)"/>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-day" id="ringDayText">Día 1</div>
+              <div class="ring-lbl" id="ringPhaseText">de 90 días</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="kpi-tile green">
+              <div class="kpi-num" id="kpiCosecha">--</div>
+              <div class="kpi-txt">Cosecha Final</div>
+            </div>
+            <div class="kpi-tile amber">
+              <div class="kpi-num" id="kpiUltima">--</div>
+              <div class="kpi-txt">Cierre Mochila</div>
+            </div>
+            <div class="kpi-tile red">
+              <div class="kpi-num" id="kpiCarencia">26 Días</div>
+              <div class="kpi-txt">Carencia Estricta</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num" id="kpiAvance">0/12</div>
+              <div class="kpi-txt">Tareas Hechas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="heroBanner" class="banner-alert"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">⛅ Ventana de Fumigación Hoy en Shinahota</h2>
+          <button class="btn btn-soft btn-sm" onclick="fetchWeather(true)">↻ Actualizar</button>
+        </div>
+        <div id="panelWeatherSummary" style="font-size:13px;color:var(--text-sec);">
+          Consultando pronóstico satelital para Shinahota...
+        </div>
+      </div>
+
+      <div class="grid-2 no-print">
+        <button class="btn btn-wa" onclick="exportarWhatsApp()">📲 Enviar Plan WhatsApp</button>
+        <button class="btn btn-dark" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <!-- ==================== PANE 2: CRONOGRAMA ==================== -->
+    <div id="pane-cronograma" class="pane">
+      <div class="card" style="padding:12px 15px;">
+        <div class="card-head" style="margin-bottom:4px;">
+          <h2 class="card-title">📅 Cronograma Agronómico (90 Días)</h2>
+          <button class="btn btn-soft btn-sm" onclick="resetChecks()">↺ Reiniciar</button>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--muted);">
+          Toca cualquier actividad para marcarla como aplicada o registrar clima y notas de campo.
+        </p>
+      </div>
+
+      <div id="timelineList"></div>
+    </div>
+
+    <!-- ==================== PANE 3: INSUMOS Y DOSIS EDITABLES ==================== -->
+    <div id="pane-insumos" class="pane">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🧪 Catálogo de Productos y Dosis</h2>
+          <button class="btn btn-primary btn-sm" onclick="abrirModalInsumo()">+ Nuevo Producto</button>
+        </div>
+        <p style="margin:0;font-size:12.5px;color:var(--text-sec);">
+          Edita libremente las dosis por mochila de 20L, unidad de medida (ml o g) y notas de uso para tu parcela.
+        </p>
+      </div>
+
+      <div id="insumosList"></div>
+    </div>
+
+    <!-- ==================== PANE 4: CLIMA SHINAHOTA ==================== -->
+    <div id="pane-clima" class="pane">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🌦️ Meteorología Shinahota (Trópico)</h2>
+          <button class="btn btn-soft btn-sm" onclick="fetchWeather(true)">↻ Refrescar</button>
+        </div>
+        <div id="climaFullContainer">Cargando datos meteorológicos...</div>
+      </div>
+    </div>
+
+    <!-- ==================== PANE 5: HISTORIAL Y RESPALDO ==================== -->
+    <div id="pane-historial" class="pane">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🏆 Registro de Cosechas Cerradas</h2>
+          <button class="btn btn-emerald btn-sm" onclick="abrirModalCosecha()">+ Cerrar Ciclo</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--text-sec);">
+          Guarda los paquetes cosechados al finalizar cada ciclo de 90 días para comparar el rendimiento de tus chacos.
+        </p>
+        <div id="historialList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🛡️ Reglas Clave de Campo</h2>
+        </div>
+        <div style="font-size:13px;color:var(--text-sec);display:grid;gap:8px;">
+          <div>• <b>Miércoles cada 14 días:</b> Insecticida en la <b>mañana (06:00–09:00)</b> y Fungicida en la <b>tarde (16:00–18:00)</b>.</div>
+          <div>• <b>Regla de lluvia:</b> Si llueve fuerte dentro de las <b>4 horas</b> posteriores a fumigar, repetir al día siguiente.</div>
+          <div>• <b>Carencia estricta (26 días):</b> Después del Control 4 se cierra mochila. Cero aplicaciones hasta la cosecha.</div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-head">
+          <h2 class="card-title">💾 Copia de Seguridad (JSON)</h2>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-soft" onclick="descargarBackup()">⬇️ Exportar Datos</button>
+          <button class="btn btn-soft" onclick="document.getElementById('fileImport').click()">⬆️ Restaurar Datos</button>
+          <input type="file" id="fileImport" accept=".json" style="display:none" onchange="importarBackup(event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BITÁCORA DE CAMPO -->
+  <div id="modalBitacora" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h3 class="card-title" id="mbTitle">Bitácora de Aplicación</h3>
+        <button class="btn btn-sm" onclick="cerrarModal('modalBitacora')">✕</button>
+      </div>
+      <p id="mbSub" style="font-size:12.5px;color:var(--muted);margin:0 0 12px;"></p>
+
+      <div style="margin-bottom:10px;">
+        <label>Estado de la Actividad</label>
+        <select id="mbEstado">
+          <option value="true">✅ Completada / Aplicada</option>
+          <option value="false">⬜ Pendiente</option>
+        </select>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>Turno Real</label>
+          <select id="mbTurno">
+            <option value="Mañana + Tarde">Mañana + Tarde</option>
+            <option value="Solo Mañana (06:00-09:00)">Solo Mañana</option>
+            <option value="Solo Tarde (16:00-18:00)">Solo Tarde</option>
+          </select>
+        </div>
+        <div>
+          <label>Clima al Aplicar</label>
+          <select id="mbClima">
+            <option value="Seco / Óptimo">☀️ Seco / Óptimo</option>
+            <option value="Nublado">⛅ Nublado</option>
+            <option value="Llovizna leve">🌦️ Llovizna leve</option>
+            <option value="Lluvia fuerte < 4h">⛈️ Lluvia fuerte (&lt; 4h — Repetir)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label>Observaciones de Campo / Productos Usados</label>
+        <textarea id="mbNota" rows="3" placeholder="Ej. Se aplicó sin viento, buena cobertura en el envés..."></textarea>
+      </div>
+
+      <div class="grid-2">
+        <button class="btn btn-soft" onclick="cerrarModal('modalBitacora')">Cancelar</button>
+        <button class="btn btn-primary" onclick="guardarBitacora()">Guardar Registro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INSUMO EDITABLE -->
+  <div id="modalInsumo" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h3 class="card-title" id="miModalTitle">Editar Producto y Dosis</h3>
+        <button class="btn btn-sm" onclick="cerrarModal('modalInsumo')">✕</button>
+      </div>
+      <input type="hidden" id="miId" />
+
+      <div style="margin-bottom:10px;">
+        <label>Nombre Comercial del Producto</label>
+        <input type="text" id="miNombre" placeholder="Ej. Bellator Quattour / NutriAmino" />
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>Categoría</label>
+          <select id="miCat">
+            <option value="Insecticida">Insecticida (Mañana)</option>
+            <option value="Fungicida">Fungicida (Tarde)</option>
+            <option value="Foliar / Nutrición">Foliar / Nutrición</option>
+            <option value="Abono Suelo">Abono al Suelo</option>
+            <option value="Herbicida">Control Malezas</option>
+          </select>
+        </div>
+        <div>
+          <label>Momento / Fase</label>
+          <input type="text" id="miFase" placeholder="Ej. Miércoles Tarde / Día +7" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>Dosis por Mochila (20L)</label>
+          <input type="number" step="0.5" id="miDosis" placeholder="Ej. 25" />
+        </div>
+        <div>
+          <label>Unidad de Medida</label>
+          <select id="miUnidad">
+            <option value="ml">ml (mililitros / cc)</option>
+            <option value="g">g (gramos)</option>
+            <option value="tapas">tapas</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label>Indicaciones / Notas de Mezcla</label>
+        <textarea id="miNota" rows="2" placeholder="Ej. Aplicar en la tarde mojando bien arriba y abajo..."></textarea>
+      </div>
+
+      <div class="grid-2">
+        <button class="btn btn-soft" onclick="cerrarModal('modalInsumo')">Cancelar</button>
+        <button class="btn btn-primary" onclick="guardarInsumo()">Guardar Producto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CIERRE COSECHA -->
+  <div id="modalCosecha" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h3 class="card-title">Registrar Cosecha Finalizada</h3>
+        <button class="btn btn-sm" onclick="cerrarModal('modalCosecha')">✕</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>Fecha de Cosecha</label>
+          <input type="date" id="mcFecha" />
+        </div>
+        <div>
+          <label>Paquetes Obtenidos</label>
+          <input type="number" step="0.5" id="mcPaquetes" placeholder="Ej. 19" />
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>Calidad de Hoja / Observación</label>
+        <input type="text" id="mcNota" placeholder="Ej. Hoja gruesa, sana y limpia" />
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-soft" onclick="cerrarModal('modalCosecha')">Cancelar</button>
+        <button class="btn btn-primary" onclick="guardarCosecha()">Guardar en Historial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav class="bottom-nav no-print">
+    <button class="nav-item active" onclick="goTab('panel', this)">
+      <span class="nav-ico">📊</span><span>Panel</span>
+    </button>
+    <button class="nav-item" onclick="goTab('cronograma', this)">
+      <span class="nav-ico">📅</span><span>Plan 90d</span>
+    </button>
+    <button class="nav-item" onclick="goTab('insumos', this)">
+      <span class="nav-ico">🧪</span><span>Dosis</span>
+    </button>
+    <button class="nav-item" onclick="goTab('clima', this)">
+      <span class="nav-ico">⛅</span><span>Clima</span>
+    </button>
+    <button class="nav-item" onclick="goTab('historial', this)">
+      <span class="nav-ico">🏆</span><span>Cosechas</span>
+    </button>
+  </nav>
+
+  <script>
+    const DB_KEY = 'agrocontrol_shinahota_github_v1';
+    const WEATHER_CACHE_KEY = 'shinahota_weather_cache_v1';
+    const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+    const DEFAULT_INSUMOS = [
+      { id: 'ins-1', nombre: 'Bellator Quattour', cat: 'Fungicida', fase: 'Día +7 Aparte y Miércoles Tarde', dosis: 25, unidad: 'ml', nota: 'Control fungicida preventivo y curativo. Aplicar en la tarde.' },
+      { id: 'ins-2', nombre: 'Joker / Insecticida Sistémico', cat: 'Insecticida', fase: 'Miércoles Mañana (06:00-09:00)', dosis: 20, unidad: 'ml', nota: 'Control de plagas chupadoras y masticadoras. Mojar bien el envés.' },
+      { id: 'ins-3', nombre: 'NutriAmino', cat: 'Foliar / Nutrición', fase: 'Foliar 1 y Foliar 2', dosis: 40, unidad: 'ml', nota: 'Bioestimulante de aminoácidos para activar rebrote vigoroso.' },
+      { id: 'ins-4', nombre: 'Nitro Arranque', cat: 'Foliar / Nutrición', fase: 'Fase 1 (Brotación)', dosis: 50, unidad: 'ml', nota: 'Impulso inicial de crecimiento y hoja nueva pareja.' },
+      { id: 'ins-5', nombre: 'Fertibiol', cat: 'Foliar / Nutrición', fase: 'Nutrición 2da Fase (Engrose)', dosis: 50, unidad: 'ml', nota: 'Foliar de engrose para que la hoja gane cuerpo y peso.' },
+      { id: 'ins-6', nombre: 'Proline Plus', cat: 'Fungicida', fase: 'Rotación Miércoles Tarde', dosis: 20, unidad: 'ml', nota: 'Alternativa de rotación fungicida para evitar resistencia.' },
+      { id: 'ins-7', nombre: 'Clorimur 250 / Paraquat', cat: 'Herbicida', fase: 'Control de Malezas en Calles', dosis: 30, unidad: 'g', nota: 'Uso dirigido solo en calles con pantalla protectora, sin tocar la planta.' }
+    ];
+
+    let appState = {
+      activeParcelaId: 'p-1',
+      parcelas: {
+        'p-1': {
+          id: 'p-1',
+          nombre: 'Chaco Principal — Shinahota',
+          superficie: '2 Catos',
+          metaPaquetes: '17 a 20 paquetes',
+          baseDate: '2026-10-18',
+          logs: {
+            'ev-0': { done: true, turno: 'Mañana', clima: 'Seco / Óptimo', nota: 'Corte base: 17 paquetes cosechados.' },
+            'ev-1': { done: true, turno: 'Mañana + Tarde', clima: 'Seco / Óptimo', nota: 'Aplicación aparte con Bellator Quattour realizada.' },
+            'ev-2': { done: true, turno: 'Mañana', clima: 'Nublado', nota: 'Primera foliar de brotación aplicada.' },
+            'ev-3': { done: true, turno: 'Mañana', clima: 'Seco / Óptimo', nota: 'Segunda foliar aplicada.' },
+            'ev-4': { done: true, turno: 'Mañana + Tarde', clima: 'Seco / Óptimo', nota: 'Control 1 completado (Insecticida AM + Fungicida PM).' }
+          }
+        }
+      },
+      insumos: DEFAULT_INSUMOS,
+      historial: [
+        { id: 'h-1', parcela: 'Chaco Principal — Shinahota', fecha: '2026-10-18', paquetes: 17, nota: 'Cosecha base de referencia del ciclo.' }
+      ]
+    };
+
+    let currentEditingEvId = null;
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.parcelas) appState = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function parseISO(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(d, n) {
+      const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      r.setDate(r.getDate() + n);
+      return r;
+    }
+
+    function fmtShort(d) {
+      return `${String(d.getDate()).padStart(2,'0')} ${MESES[d.getMonth()]}`;
+    }
+
+    function fmtFull(d) {
+      return `${DIAS[d.getDay()]} ${fmtShort(d)} ${d.getFullYear()}`;
+    }
+
+    function buildSchedule(baseISO) {
+      const base = parseISO(baseISO);
+      const refW = addDays(base, 24);
+      const diffW = (3 - refW.getDay() + 7) % 7;
+      const c1 = addDays(refW, diffW);
+      const c2 = addDays(c1, 14);
+      const c3 = addDays(c1, 28);
+      const c4 = addDays(c1, 42);
+      const cosecha = addDays(base, 92);
+      const carIni = addDays(c4, 1);
+      const carFin = addDays(cosecha, -1);
+      const diasCar = Math.round((cosecha - c4) / 86400000);
+
+      const events = [
+        { id: 'ev-0', fase: 1, date: base, title: 'COSECHA BASE', tag: 'COSECHA', cls: 't-cosecha', badge: 'b-cosecha', desc: 'Corte base y punto de partida del ciclo de 90 días.' },
+        { id: 'ev-1', fase: 1, date: addDays(base, 7), title: 'INSECTICIDA + FUNGICIDA BELLATOR QUATTOUR', tag: 'APARTE', cls: 't-prot', badge: 'b-prot', desc: 'Aplicación aparte de los miércoles para proteger el rebrote. No mueve el calendario.' },
+        { id: 'ev-2', fase: 1, date: addDays(base, 9), title: 'NUTRICIÓN FOLIAR 1 (Brotación)', tag: 'NUTRICIÓN', cls: 't-nut', badge: 'b-nut', desc: 'Primera foliar para activar brotación uniforme y hoja nueva fuerte.' },
+        { id: 'ev-3', fase: 1, date: addDays(base, 23), title: 'NUTRICIÓN FOLIAR 2 (Follaje)', tag: 'NUTRICIÓN', cls: 't-nut', badge: 'b-nut', desc: 'Segunda foliar para fortalecer estructura y vigor del follaje.' },
+        { id: 'ev-4', fase: 1, date: c1, title: 'CONTROL 1 — 1ra FUMIGACIÓN (Miércoles)', tag: 'PROTECCIÓN', cls: 't-prot', badge: 'b-prot', split: true, desc: 'Inicio del ciclo de miércoles cada 14 días.' },
+        { id: 'ev-5', fase: 2, date: addDays(base, 32), title: 'NUTRICIÓN AL SUELO', tag: 'SUELO', cls: 't-suelo', badge: 'b-suelo', desc: 'Abono edáfico al suelo para reserva de nutrientes y energía de engrose.' },
+        { id: 'ev-6', fase: 2, date: c2, title: 'CONTROL 2 — 2da FUMIGACIÓN (14 días)', tag: 'PROTECCIÓN', cls: 't-prot', badge: 'b-prot', split: true, desc: 'Fumiga parejo por arriba y por abajo de la hoja.' },
+        { id: 'ev-7', fase: 2, date: addDays(c2, 1), title: 'NUTRICIÓN 2da FASE — ENGROSE', tag: 'NUTRICIÓN', cls: 't-nut', badge: 'b-nut', desc: 'Foliar de engrose: la hoja empieza a ganar peso y grosor.' },
+        { id: 'ev-8', fase: 2, date: c3, title: 'CONTROL 3 — 3ra FUMIGACIÓN (14 días)', tag: 'PROTECCIÓN', cls: 't-prot', badge: 'b-prot', split: true, desc: 'Mantén el ritmo quincenal y revisa que no quede plaga escondida.' },
+        { id: 'ev-9', fase: 3, date: c4, title: 'CONTROL 4 — ÚLTIMA FUMIGACIÓN (Cierras Mochila)', tag: 'CIERRE', cls: 't-prot', badge: 'b-prot', split: true, desc: 'ÚLTIMA FUMIGADA. Lava y guarda la mochila; desde mañana no se fumiga más.' },
+        { id: 'ev-10', fase: 3, date: carIni, range: `${fmtShort(carIni)} → ${fmtShort(carFin)}`, title: `CARENCIA ESTRICTA (${diasCar} Días Sin Fumigar)`, tag: 'NO FUMIGAR', cls: 't-carencia', badge: 'b-carencia', desc: 'Solo monitoreo visual. Caminas, miras, NO fumigas. La hoja engrosa sola y gana peso.' },
+        { id: 'ev-11', fase: 3, date: cosecha, title: 'COSECHA FINAL — META 17 A 20+ PAQUETES', tag: '¡COSECHA!', cls: 't-cosecha', badge: 'b-cosecha', desc: 'Carencia completa. Corte final de hoja limpia, gruesa y pesada.' }
+      ];
+
+      return { base, c4, cosecha, carIni, carFin, diasCar, events };
+    }
+
+    function renderAll() {
+      const p = appState.parcelas[appState.activeParcelaId];
+      const sel = document.getElementById('selParcela');
+      sel.innerHTML = Object.values(appState.parcelas)
+        .map(item => `<option value="${item.id}" ${item.id === p.id ? 'selected' : ''}>${item.nombre}</option>`)
+        .join('');
+
+      document.getElementById('inpBaseDate').value = p.baseDate;
+      document.getElementById('inpSuperficie').value = p.superficie || '';
+      document.getElementById('inpMetaPaquetes').value = p.metaPaquetes || '';
+
+      const sch = buildSchedule(p.baseDate);
+      document.getElementById('kpiCosecha').textContent = fmtShort(sch.cosecha);
+      document.getElementById('kpiUltima').textContent = fmtShort(sch.c4);
+      document.getElementById('kpiCarencia').textContent = `${sch.diasCar} Días`;
+
+      const doneCount = sch.events.filter(e => p.logs[e.id]?.done).length;
+      document.getElementById('kpiAvance').textContent = `${doneCount}/${sch.events.length}`;
+
+      // Anillo de progreso según tareas completadas o fecha
+      const pct = Math.min(1, doneCount / sch.events.length);
+      const dashOffset = 289 - (289 * pct);
+      document.getElementById('ringProgress').style.strokeDashoffset = dashOffset;
+      document.getElementById('ringDayText').textContent = `${Math.round(pct * 100)}%`;
+      document.getElementById('ringPhaseText').textContent = 'avance';
+
+      // Próxima actividad pendiente
+      const nextEv = sch.events.find(e => !p.logs[e.id]?.done);
+      const banner = document.getElementById('heroBanner');
+      if (nextEv) {
+        const isCarencia = nextEv.id === 'ev-10';
+        banner.className = 'banner-alert' + (isCarencia ? ' carencia-active' : '');
+        banner.innerHTML = `
+          <span class="banner-tag">${isCarencia ? '🚫 ALERTA DE CARENCIA' : '⚡ PRÓXIMA ACTIVIDAD'}</span>
+          <div style="font-size:15.5px;font-weight:900;color:${isCarencia ? '#7f1d1d' : '#78350f'};margin-bottom:3px;">
+            ${nextEv.range || fmtFull(nextEv.date)} · ${nextEv.title}
+          </div>
+          <div style="font-size:13px;color:${isCarencia ? '#991b1b' : '#92400e'};">${nextEv.desc}</div>
+        `;
+      } else {
+        banner.className = 'banner-alert';
+        banner.style.borderColor = '#10b981';
+        banner.style.background = '#ecfdf5';
+        banner.innerHTML = `
+          <span class="banner-tag" style="background:#059669;">✅ CICLO COMPLETADO</span>
+          <div style="font-size:15.5px;font-weight:900;color:#065f46;">¡Todas las etapas del ciclo fueron registradas!</div>
+          <div style="font-size:13px;color:#047857;">Puedes guardar el resultado en la pestaña Cosechas e iniciar un nuevo corte base.</div>
+        `;
+      }
+
+      renderTimeline(p, sch);
+      renderInsumos();
+      renderHistorial();
+    }
+
+    function renderTimeline(p, sch) {
+      const fases = {
+        1: ['FASE 1 · DÍAS 1 A 30', 'Brotación y Arranque'],
+        2: ['FASE 2 · DÍAS 31 A 60', 'Engrose y Protección'],
+        3: ['FASE 3 · DÍAS 61 A 90', 'Cierre, Carencia y Cosecha']
+      };
+      let html = '';
+      [1, 2, 3].forEach(f => {
+        html += `<div class="phase-bar"><span>${fases[f][0]}</span><span>${fases[f][1]}</span></div>`;
+        sch.events.filter(e => e.fase === f).forEach(ev => {
+          const log = p.logs[ev.id] || {};
+          const done = !!log.done;
+          const dateLabel = ev.range || fmtFull(ev.date);
+          html += `
+            <div class="ev-card ${ev.cls} ${done ? 'done' : ''}">
+              <div class="chk-circle" onclick="quickToggle('${ev.id}')">${done ? '✓' : ''}</div>
+              <div style="flex:1;cursor:pointer;" onclick="abrirModalBitacora('${ev.id}')">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;">${dateLabel}</span>
+                  <span class="badge ${ev.badge}">${ev.tag}</span>
+                </div>
+                <div style="font-size:14.5px;font-weight:800;margin:4px 0 3px;">${ev.title}</div>
+                <div style="font-size:12.5px;color:var(--text-sec);">${ev.desc}</div>
+                ${ev.split ? `
+                  <div class="turno-grid">
+                    <div class="turno-box">☀️ MAÑANA: Insecticida</div>
+                    <div class="turno-box pm">🌇 TARDE: Fungicida</div>
+                  </div>
+                ` : ''}
+                ${log.nota || log.clima ? `
+                  <div style="margin-top:7px;font-size:11.5px;background:#f1f5f9;padding:6px 9px;border-radius:8px;color:#334155;">
+                    <b>Bitácora:</b> ${log.clima || ''} ${log.turno ? '· ' + log.turno : ''} ${log.nota ? '— ' + log.nota : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+      });
+      document.getElementById('timelineList').innerHTML = html;
+    }
+
+    function renderInsumos() {
+      const container = document.getElementById('insumosList');
+      if (!appState.insumos.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No hay productos registrados.</div>`;
+        return;
+      }
+      container.innerHTML = appState.insumos.map(ins => `
+        <div class="insumo-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <span class="badge b-nut" style="margin-bottom:4px;display:inline-block;">${ins.cat}</span>
+              <div style="font-size:15.5px;font-weight:900;color:var(--text);">${ins.nombre}</div>
+              <div style="font-size:12px;color:var(--primary-mid);font-weight:700;">${ins.fase}</div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-soft btn-sm" onclick="abrirModalInsumo('${ins.id}')">✏️ Editar</button>
+              <button class="btn btn-red btn-sm" onclick="eliminarInsumo('${ins.id}')">🗑️</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;gap:8px;">
+            <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;">Dosis / Mochila 20L:</span>
+            <div class="dose-control">
+              <button class="dose-btn" onclick="ajustarDosis('${ins.id}', -5)">−</button>
+              <span style="font-size:14px;font-weight:900;min-width:64px;text-align:center;color:var(--primary);">${ins.dosis} ${ins.unidad}</span>
+              <button class="dose-btn" onclick="ajustarDosis('${ins.id}', 5)">+</button>
+            </div>
+          </div>
+          ${ins.nota ? `<div style="margin-top:8px;font-size:12px;color:var(--text-sec);">${ins.nota}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderHistorial() {
+      const box = document.getElementById('historialList');
+      if (!appState.historial.length) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--muted);">Aún no hay cosechas cerradas registradas.</div>`;
+        return;
+      }
+      box.innerHTML = appState.historial.map(h => `
+        <div style="padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">${h.parcela}</div>
+            <div style="font-size:12px;color:var(--muted);">${h.fecha} · ${h.nota || 'Sin observaciones'}</div>
+          </div>
+          <div style="background:var(--emerald-soft);color:var(--primary);font-weight:900;font-size:14px;padding:6px 10px;border-radius:10px;border:1px solid #a7f3d0;">
+            ${h.paquetes} paq.
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ACCIONES PARCELA */
+    function cambiarParcela() {
+      appState.activeParcelaId = document.getElementById('selParcela').value;
+      saveDB();
+      renderAll();
+    }
+
+    function cambiarFechaBase() {
+      const v = document.getElementById('inpBaseDate').value;
+      if (!v) return;
+      appState.parcelas[appState.activeParcelaId].baseDate = v;
+      saveDB();
+      renderAll();
+      toast('Cronograma actualizado');
+    }
+
+    function guardarMetaParcela() {
+      const p = appState.parcelas[appState.activeParcelaId];
+      p.superficie = document.getElementById('inpSuperficie').value;
+      p.metaPaquetes = document.getElementById('inpMetaPaquetes').value;
+      saveDB();
+    }
+
+    function crearParcela() {
+      const nombre = prompt('Nombre del nuevo chaco o parcela (ej. Lote Río Chimoré):');
+      if (!nombre || !nombre.trim()) return;
+      const id = 'p-' + Date.now();
+      appState.parcelas[id] = {
+        id,
+        nombre: nombre.trim(),
+        superficie: '1 Cato',
+        metaPaquetes: '17 a 20 paquetes',
+        baseDate: new Date().toISOString().split('T')[0],
+        logs: {}
+      };
+      appState.activeParcelaId = id;
+      saveDB();
+      renderAll();
+      toast('Nueva parcela creada');
+    }
+
+    function editarParcelaActual() {
+      const p = appState.parcelas[appState.activeParcelaId];
+      const nuevo = prompt('Nuevo nombre para esta parcela:', p.nombre);
+      if (!nuevo || !nuevo.trim()) return;
+      p.nombre = nuevo.trim();
+      saveDB();
+      renderAll();
+      toast('Nombre actualizado');
+    }
+
+    /* BITÁCORA Y CHECKS */
+    function quickToggle(evId) {
+      const p = appState.parcelas[appState.activeParcelaId];
+      if (!p.logs[evId]) p.logs[evId] = {};
+      p.logs[evId].done = !p.logs[evId].done;
+      saveDB();
+      renderAll();
+    }
+
+    function abrirModalBitacora(evId) {
+      currentEditingEvId = evId;
+      const p = appState.parcelas[appState.activeParcelaId];
+      const sch = buildSchedule(p.baseDate);
+      const ev = sch.events.find(x => x.id === evId);
+      const log = p.logs[evId] || {};
+
+      document.getElementById('mbTitle').textContent = ev.title;
+      document.getElementById('mbSub').textContent = ev.range || fmtFull(ev.date);
+      document.getElementById('mbEstado').value = log.done ? 'true' : 'false';
+      document.getElementById('mbTurno').value = log.turno || 'Mañana + Tarde';
+      document.getElementById('mbClima').value = log.clima || 'Seco / Óptimo';
+      document.getElementById('mbNota').value = log.nota || '';
+      document.getElementById('modalBitacora').classList.add('open');
+    }
+
+    function guardarBitacora() {
+      const p = appState.parcelas[appState.activeParcelaId];
+      p.logs[currentEditingEvId] = {
+        done: document.getElementById('mbEstado').value === 'true',
+        turno: document.getElementById('mbTurno').value,
+        clima: document.getElementById('mbClima').value,
+        nota: document.getElementById('mbNota').value.trim()
+      };
+      saveDB();
+      cerrarModal('modalBitacora');
+      renderAll();
+      toast('Registro guardado');
+    }
+
+    function resetChecks() {
+      if (!confirm('¿Reiniciar todas las marcas de esta parcela?')) return;
+      appState.parcelas[appState.activeParcelaId].logs = {};
+      saveDB();
+      renderAll();
+      toast('Cronograma reiniciado');
+    }
+
+    /* INSUMOS CRUD */
+    function ajustarDosis(id, delta) {
+      const item = appState.insumos.find(x => x.id === id);
+      if (!item) return;
+      item.dosis = Math.max(1, Number((item.dosis + delta).toFixed(1)));
+      saveDB();
+      renderInsumos();
+    }
+
+    function abrirModalInsumo(id = null) {
+      if (id) {
+        const ins = appState.insumos.find(x => x.id === id);
+        document.getElementById('miModalTitle').textContent = 'Editar Producto y Dosis';
+        document.getElementById('miId').value = ins.id;
+        document.getElementById('miNombre').value = ins.nombre;
+        document.getElementById('miCat').value = ins.cat;
+        document.getElementById('miFase').value = ins.fase;
+        document.getElementById('miDosis').value = ins.dosis;
+        document.getElementById('miUnidad').value = ins.unidad;
+        document.getElementById('miNota').value = ins.nota || '';
+      } else {
+        document.getElementById('miModalTitle').textContent = 'Nuevo Producto';
+        document.getElementById('miId').value = '';
+        document.getElementById('miNombre').value = '';
+        document.getElementById('miCat').value = 'Insecticida';
+        document.getElementById('miFase').value = 'Miércoles Mañana';
+        document.getElementById('miDosis').value = '20';
+        document.getElementById('miUnidad').value = 'ml';
+        document.getElementById('miNota').value = '';
+      }
+      document.getElementById('modalInsumo').classList.add('open');
+    }
+
+    function guardarInsumo() {
+      const id = document.getElementById('miId').value;
+      const nombre = document.getElementById('miNombre').value.trim();
+      if (!nombre) { toast('Escribe el nombre del producto'); return; }
+      const obj = {
+        id: id || ('ins-' + Date.now()),
+        nombre,
+        cat: document.getElementById('miCat').value,
+        fase: document.getElementById('miFase').value.trim() || 'Aplicación en campo',
+        dosis: parseFloat(document.getElementById('miDosis').value) || 0,
+        unidad: document.getElementById('miUnidad').value,
+        nota: document.getElementById('miNota').value.trim()
+      };
+      if (id) {
+        const idx = appState.insumos.findIndex(x => x.id === id);
+        appState.insumos[idx] = obj;
+      } else {
+        appState.insumos.unshift(obj);
+      }
+      saveDB();
+      cerrarModal('modalInsumo');
+      renderInsumos();
+      toast('Producto guardado');
+    }
+
+    function eliminarInsumo(id) {
+      if (!confirm('¿Eliminar este producto de la lista?')) return;
+      appState.insumos = appState.insumos.filter(x => x.id !== id);
+      saveDB();
+      renderInsumos();
+      toast('Producto eliminado');
+    }
+
+    /* HISTORIAL */
+    function abrirModalCosecha() {
+      document.getElementById('mcFecha').value = new Date().toISOString().split('T')[0];
+      document.getElementById('mcPaquetes').value = '';
+      document.getElementById('mcNota').value = '';
+      document.getElementById('modalCosecha').classList.add('open');
+    }
+
+    function guardarCosecha() {
+      const paquetes = parseFloat(document.getElementById('mcPaquetes').value);
+      if (!paquetes || paquetes <= 0) { toast('Ingresa los paquetes cosechados'); return; }
+      const p = appState.parcelas[appState.activeParcelaId];
+      appState.historial.unshift({
+        id: 'h-' + Date.now(),
+        parcela: p.nombre,
+        fecha: document.getElementById('mcFecha').value,
+        paquetes,
+        nota: document.getElementById('mcNota').value.trim()
+      });
+      saveDB();
+      cerrarModal('modalCosecha');
+      renderHistorial();
+      toast('Cosecha guardada en historial');
+    }
+
+    /* CLIMA SHINAHOTA (-16.9936, -65.2458) */
+    async function fetchWeather(force = false) {
+      const cached = localStorage.getItem(WEATHER_CACHE_KEY);
+      if (cached && !force) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (Date.now() - parsed.ts < 1800000) {
+            renderWeather(parsed.data, false);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-16.9936&longitude=-65.2458&current=temperature_2m,relative_humidity_2m,precipitation,rain,wind_speed_10m,weather_code&hourly=precipitation_probability,precipitation,temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=America%2FLa_Paz&forecast_days=5';
+        const res = await fetch(url);
+        const data = await res.json();
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        renderWeather(data, false);
+        if (force) toast('Clima de Shinahota actualizado');
+      } catch (e) {
+        if (cached) {
+          renderWeather(JSON.parse(cached).data, true);
+        } else {
+          document.getElementById('headerWeatherPill').textContent = '📡 Sin señal (Modo Campo)';
+          document.getElementById('panelWeatherSummary').textContent = 'Sin conexión a internet. Cuando vuelvas a tener señal se actualizará el pronóstico de Shinahota.';
+          document.getElementById('climaFullContainer').textContent = 'Sin conexión a internet en este momento.';
+        }
+      }
+    }
+
+    function weatherDesc(code) {
+      if (code === 0) return ['☀️', 'Despejado'];
+      if ([1,2,3].includes(code)) return ['⛅', 'Parcialmente nublado'];
+      if ([45,48].includes(code)) return ['🌫️', 'Neblina'];
+      if ([51,53,55,61,63,65,80,81,82].includes(code)) return ['🌧️', 'Lluvia'];
+      if ([95,96,99].includes(code)) return ['⛈️', 'Tormenta'];
+      return ['🌤️', 'Variable'];
+    }
+
+    function renderWeather(data, offline) {
+      const cur = data.current;
+      const [ico, desc] = weatherDesc(cur.weather_code);
+      const rainNow = cur.rain > 0 || cur.precipitation > 0;
+      const windHigh = cur.wind_speed_10m > 18;
+      const probMaxToday = data.daily.precipitation_probability_max[0] || 0;
+
+      document.getElementById('headerWeatherPill').textContent = `${ico} ${Math.round(cur.temperature_2m)}°C · ${desc}`;
+
+      let statusCls = '';
+      let statusTitle = '🟢 ÓPTIMO PARA FUMIGAR';
+      let statusMsg = 'Condiciones favorables en Shinahota. Respeta horarios: Insecticida en la mañana y Fungicida en la tarde.';
+      if (rainNow || probMaxToday >= 70) {
+        statusCls = 'danger';
+        statusTitle = '🔴 RIESGO DE LAVADO POR LLUVIA';
+        statusMsg = `Alta probabilidad de lluvia hoy (${probMaxToday}%). Evita aplicar si ves nube cargada; recuerda que lluvia fuerte antes de 4h lava el producto.`;
+      } else if (windHigh || probMaxToday >= 40) {
+        statusCls = 'warn';
+        statusTitle = '🟡 PRECAUCIÓN (NUBOSIDAD / VIENTO)';
+        statusMsg = `Probabilidad de lluvia ${probMaxToday}% · Viento ${Math.round(cur.wind_speed_10m)} km/h. Aprovecha ventanas secas temprano o al atardecer.`;
+      }
+
+      document.getElementById('panelWeatherSummary').innerHTML = `
+        <div style="font-weight:900;color:var(--text);margin-bottom:4px;">${statusTitle} ${offline ? '(Caché offline)' : ''}</div>
+        <div>Temp: <b>${cur.temperature_2m}°C</b> · Humedad: <b>${cur.relative_humidity_2m}%</b> · Viento: <b>${cur.wind_speed_10m} km/h</b> · Prob. lluvia hoy: <b>${probMaxToday}%</b></div>
+      `;
+
+      let daysHtml = '';
+      data.daily.time.forEach((t, i) => {
+        const d = parseISO(t);
+        const [dIco, dTxt] = weatherDesc(data.daily.weather_code[i]);
+        const pProb = data.daily.precipitation_probability_max[i];
+        const pMm = data.daily.precipitation_sum[i];
+        daysHtml += `
+          <div class="forecast-row">
+            <div>
+              <div style="font-weight:800;">${i === 0 ? 'Hoy' : DIAS[d.getDay()]} ${fmtShort(d)}</div>
+              <div style="font-size:12px;color:var(--muted);">${dIco} ${dTxt} · Lluvia: ${pProb}% (${pMm} mm)</div>
+            </div>
+            <div style="font-weight:900;font-size:14px;">
+              ${Math.round(data.daily.temperature_2m_max[i])}° / <span style="color:var(--muted);">${Math.round(data.daily.temperature_2m_min[i])}°</span>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('climaFullContainer').innerHTML = `
+        <div class="semaforo-box ${statusCls}">
+          <div style="font-size:14px;font-weight:900;margin-bottom:4px;">${statusTitle}</div>
+          <div style="font-size:13px;">${statusMsg}</div>
+        </div>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi-tile">
+            <div class="kpi-num">${Math.round(cur.temperature_2m)}°C</div>
+            <div class="kpi-txt">Temperatura</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num">${cur.relative_humidity_2m}%</div>
+            <div class="kpi-txt">Humedad</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num">${Math.round(cur.wind_speed_10m)} km/h</div>
+            <div class="kpi-txt">Viento</div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--primary);margin-bottom:6px;">Pronóstico 5 Días — Shinahota</div>
+        ${daysHtml}
+      `;
+    }
+
+    /* EXPORTAR Y RESPALDO */
+    function exportarWhatsApp() {
+      const p = appState.parcelas[appState.activeParcelaId];
+      const sch = buildSchedule(p.baseDate);
+      let txt = `🌿 *AGROCONTROL SHINAHOTA PRO*
+`;
+      txt += `📍 *Parcela:* ${p.nombre} (${p.superficie || ''})
+`;
+      txt += `📅 *Cosecha Base:* ${fmtFull(sch.base)}
+`;
+      txt += `🎯 *Cosecha Final:* ${fmtFull(sch.cosecha)}
+
+`;
+      sch.events.forEach(ev => {
+        const mark = p.logs[ev.id]?.done ? '✅' : '⬜';
+        txt += `${mark} *${ev.range || fmtShort(ev.date)}:* ${ev.title}
+`;
+      });
+      txt += `
+🧪 *Dosis Configuradas (Mochila 20L):*
+`;
+      appState.insumos.forEach(i => {
+        txt += `• ${i.nombre}: *${i.dosis} ${i.unidad}*
+`;
+      });
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => toast('Reporte copiado para WhatsApp'));
+      } else {
+        prompt('Copia tu reporte:', txt);
+      }
+    }
+
+    function descargarBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `respaldo_shinahota_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      toast('Respaldo descargado');
+    }
+
+    function importarBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data && data.parcelas) {
+            appState = data;
+            saveDB();
+            renderAll();
+            toast('Datos restaurados correctamente');
+          }
+        } catch (err) {
+          toast('Archivo inválido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function goTab(tab, btn) {
+      document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+      document.getElementById('pane-' + tab).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function cerrarModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2300);
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    loadDB();
+    renderAll();
+    fetchWeather(false);
+  </script>
+</body>
+</html>
